@@ -1,0 +1,64 @@
+{
+  "dataset": "Food-101",
+  "source": "https://data.vision.ee.ethz.ch/cvl/food-101.tar.gz",
+  "archive_md5": "85eeb15f3717b99a5da872d97d918f87",
+  "model": "ViT-B/32",
+  "clip_revision": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6",
+  "model_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "prompts": {
+    "A": [
+      "{label}"
+    ],
+    "B": [
+      "a photo of {label}."
+    ],
+    "C": [
+      "a photo of {label}, a type of food."
+    ],
+    "D": [
+      "a photo of {label}, a type of food.",
+      "a photo of a serving of {label}.",
+      "a close-up photo of {label}.",
+      "a photo of {label}, a dish."
+    ]
+  },
+  "validation_seed": 20261206,
+  "validation_per_class": 16,
+  "shot_counts": [
+    1,
+    4,
+    16,
+    64
+  ],
+  "training_seeds": [
+    17,
+    29,
+    43
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 0.01,
+  "batch_size": 128,
+  "epochs": 60,
+  "l2": 0.0001,
+  "bootstrap_seed": 7331,
+  "bootstrap_repetitions": 4000,
+  "primary_contrasts": [
+    [
+      "B",
+      "A"
+    ],
+    [
+      "C",
+      "B"
+    ],
+    [
+      "D",
+      "C"
+    ]
+  ],
+  "error_example_method": "D",
+  "vision_batch_size": 32,
+  "vision_cpu_threads": 8,
+  "inference_dtype": "float32",
+  "vision_backend": "OpenVINO 2025.4.1 CPU, FP32"
+}
